@@ -66,6 +66,11 @@ resource "aws_instance" "this" {
   key_name                    = aws_key_pair.this.key_name
   iam_instance_profile        = aws_iam_instance_profile.jenkins.name
 
+  root_block_device {
+    volume_size = var.root_volume_size
+    volume_type = "gp3"
+  }
+
   metadata_options {
     http_tokens = "required"
   }

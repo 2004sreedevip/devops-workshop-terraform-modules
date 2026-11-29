@@ -30,3 +30,8 @@ variable "ingress_rules" {
   nullable = false
 }
 
+variable "root_volume_size" {
+  description = "Size of the root EBS volume in GB."
+  type        = number
+  default     = 50
+}
